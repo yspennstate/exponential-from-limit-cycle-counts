@@ -1,0 +1,26 @@
+a=0.5: b*c_* = 4.2927569718, 2(sinh(pi a)/(pi a))^2 = 4.2927569718, C = -11.442577
+   near level 0: E = 0.624997 (K/2 = 0.625), Q = 1.000016
+a=1.0: b*c_* = 27.0270976063, 2(sinh(pi a)/(pi a))^2 = 27.0270976063, C = -170.298092
+   near level 0: E = 0.999995 (K/2 = 1.0), Q = 1.000020
+a=0.5 z=0.01: minimum m(z)=0.354047 at u=1.3201
+a=0.5 z=0.001: minimum m(z)=0.153761 at u=2.1149
+a=0.5 z=0.0001: minimum m(z)=0.059705 at u=2.8225
+z=1e-8: max |(G(z)-G(xz))/beta - log x| on [e^-2,e^2] = 0.14279
+z=1e-32: max |(G(z)-G(xz))/beta - log x| on [e^-2,e^2] = 0.02767
+z=1e-128: max |(G(z)-G(xz))/beta - log x| on [e^-2,e^2] = 0.00679
+z=1e-4: m^2/z - beta(T+log T) = -13.42189  (limit -11.44258)
+z=1e-6: m^2/z - beta(T+log T) = -12.10239  (limit -11.44258)
+z=1e-8: m^2/z - beta(T+log T) = -11.68807  (limit -11.44258)
+z=1e-12: m^2/z - beta(T+log T) = -11.50287  (limit -11.44258)
+z=1e-16: m^2/z - beta(T+log T) = -11.45132  (limit -11.44258)
+z=1e-24: m^2/z - beta(T+log T) = -11.41597  (limit -11.44258)
+z=1e-32: m^2/z - beta(T+log T) = -11.40568  (limit -11.44258)
+z=1e-48: m^2/z - beta(T+log T) = -11.40220  (limit -11.44258)
+z=1e-64: m^2/z - beta(T+log T) = -11.40392  (limit -11.44258)
+z=1e-96: m^2/z - beta(T+log T) = -11.40895  (limit -11.44258)
+z=1e-128: m^2/z - beta(T+log T) = -11.41317  (limit -11.44258)
+z=1e-192: m^2/z - beta(T+log T) = -11.41904  (limit -11.44258)
+z=1e-256: m^2/z - beta(T+log T) = -11.42283  (limit -11.44258)
+t=0.01: max |Delta/t - M| over sampled levels = 1.63278
+t=0.001: max |Delta/t - M| over sampled levels = 0.13923
+figure 6 data: a=0.5 z=0.01 D=0.615953

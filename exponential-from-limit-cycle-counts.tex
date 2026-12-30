@@ -1,0 +1,1174 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,graphicx}
+\usepackage{array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\graphicspath{{code/}}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\-\do\.}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[Defining the exponential function by counting cycles]{Defining the exponential function by counting limit cycles of quadratic vector fields}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\pagestyle{plain}
+\begin{document}
+\begin{abstract}
+Fix $a>0$ and consider a three-parameter family of real quadratic
+vector fields with a center and a repelling focus at the reference
+parameter. For $j=2$ or $j=3$, let $\mathcal A_j$ be the set of
+parameters for which the field has at least $j$ distinct limit cycles
+in the plane. We prove that any expansion of the real ordered field
+defining the germ at the reference parameter of either one of these
+sets defines the unrestricted exponential function, with real
+parameters allowed. The two sets give the same threshold on a
+family of positive parameter rays. We obtain the threshold from a
+first variation on the period annulus and use a weighted divergence
+integral to control periodic orbits approaching its boundary.
+A difference of two rescaled threshold values gives the logarithm.
+It follows that neither germ is subanalytic. For every $n\ge2$, the
+counting predicate on the full space of polynomial vector fields of
+degree at most $n$ defines the exponential function without parameters.
+\end{abstract}
+\maketitle
+\thispagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+A limit cycle of a planar vector field is an isolated periodic orbit.
+The coefficients of a polynomial vector field determine its phase
+portrait, and one may ask how complicated the sets of coefficients
+describing particular features of that portrait must be.
+
+Arnol'd \cite[Section 3]{Arnold} studied a surface on which a pair
+of limit cycles is generated. His proof of transcendence uses a
+projectivized tangent cone, Abelian integrals and a logarithmic
+asymptotic. Ilyashenko \cite[Theorem 1]{Ilyashenko} proved a
+nonsemialgebraicity theorem for coefficient loci specified by the
+multiplicity of a limit cycle. For quadratic systems, the question
+of describing phase portraits by algebraic inequalities and examples
+of nonalgebraic bifurcation sets are discussed by Schlomiuk and
+Vulpe \cite[p.~3]{SchlomiukVulpe}. Gasull, Giacomini and Torregrosa
+\cite[Section~1]{GGT} recall that some bifurcation curves of quadratic
+systems are neither algebraic nor analytic, and enclose such curves
+between algebraic ones. For the stability problem treated by Arnol'd,
+Korda \cite{Korda} proves algorithmic undecidability in the class of
+homogeneous polynomial vector fields of a fixed dimension.
+
+There is also a connection between definability and upper bounds
+on the number of limit cycles. Speissegger \cite[pp.~9--10]{Speissegger}
+explains how o-minimality of a structure containing appropriate
+transition maps would imply a finite cyclicity statement. Here we
+ask what functions can be defined from a set of coefficients
+specified by the number of distinct limit cycles.
+
+\begin{definition}\label{def:family}
+Fix \phantomsection\label{def:fixed}$a>0$ and write $K=1+a^2$. For \phantomsection\label{def:fielddata}$(e,g,f)\in\mathbb R^3$
+let $V_{e,g,f}$ be the vector field\phantomsection\label{def:plane}
+\begin{equation}\label{eq:field}
+\begin{aligned}
+\dot X&=(1+X)(aX-Y)+eX^2,\\
+\dot Y&=X+\left(\tfrac12+f\right)X^2
+        +aY(1+X)-\tfrac12Y^2+gXY.
+\end{aligned}
+\end{equation}
+For a positive integer \phantomsection\label{def:cycles}$j$, let $\mathcal A_j$ consist of the
+triples for which \eqref{eq:field} has at least $j$ distinct
+isolated periodic orbits in $\mathbb R^2$. Each orbit is counted
+once, whatever its multiplicity.
+\end{definition}
+
+\begin{definition}\label{def:germ}
+An expansion \phantomsection\label{def:germdata}$\mathcal R$ of the real ordered field defines the
+germ of a set $A\subseteq\mathbb R^n$ at $p$ if some
+$\mathcal R$-definable set $B$ satisfies $A\cap U=B\cap U$ on a
+neighborhood $U$ of $p$. We allow real parameters in definitions.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Let $j\in\{2,3\}$. If an expansion $\mathcal R$ of the real ordered
+field defines the germ of $\mathcal A_j$ at $(0,0,0)$, then it
+defines the graph of $\exp:\mathbb R\to(0,\infty)$.
+\end{theorem}
+
+The hypothesis concerns just one of the two sets. By a theorem of
+Miller \cite{Miller}, an o-minimal expansion of the real field that is
+not polynomially bounded defines the exponential function. For
+o-minimal $\mathcal R$ it would therefore suffice to know the leading
+term of the threshold found below. We impose no o-minimality
+assumption on $\mathcal R$, and the proof uses the asymptotic
+expansion of the threshold up to an error tending to zero.
+
+\begin{corollary}\label{cor:subanalytic}
+For $j\in\{2,3\}$ the germ of $\mathcal A_j$ at $(0,0,0)$ is not
+definable in any polynomially bounded o-minimal expansion of the real
+field. In particular it is neither semialgebraic nor subanalytic.
+\end{corollary}
+
+\begin{proof}
+The exponential function grows faster than every power, so it is not
+definable in a polynomially bounded structure, and
+Theorem~\ref{thm:main} applies. Let \phantomsection\label{def:ran}$\mathbb R_{\mathrm{an}}$ be the real
+field with all restricted analytic functions
+\cite[Introduction]{DMM}. It is o-minimal and polynomially bounded
+\cite[Section~3]{Rand}. The intersection of a subanalytic set with a
+closed cube is definable in it, so $\mathbb R_{\mathrm{an}}$ defines
+the germ of every subanalytic set at every point.
+\end{proof}
+
+The next statement concerns the counting predicate on the whole
+coefficient space. Fix \phantomsection\label{def:degree}$n\ge2$. Identify pairs of real polynomials of
+degree at most $n$ in two variables with their coefficient vectors in
+$\mathbb R^{(n+1)(n+2)}$, and let \phantomsection\label{def:quad}$\mathcal Q_{j,n}$ be the set of
+vectors whose vector field has at least $j$ distinct limit cycles in
+the plane.
+
+\begin{theorem}\label{thm:effective}
+Let $j\in\{2,3\}$ and $n\ge2$. The exponential function is definable without
+parameters in $(\mathbb R,<,+,\cdot,\mathcal Q_{j,n})$. There is an
+algorithm which assigns to each sentence $\varphi$ in the language of
+the ordered exponential field a sentence $\varphi^*$ in the language
+of ordered rings with a predicate for $\mathcal Q_{j,n}$ such that
+$\varphi$ is true in $(\mathbb R,<,+,\cdot,\exp)$ if and only if
+$\varphi^*$ is true in $(\mathbb R,<,+,\cdot,\mathcal Q_{j,n})$.
+\end{theorem}
+
+Thus a decision procedure for the theory of the real field with
+one predicate $\mathcal Q_{j,n}$, $j\in\{2,3\}$, would decide the
+theory of the real exponential field. Macintyre and Wilkie proved that
+the latter theory is decidable if Schanuel's conjecture holds. Another
+proof is given by Berarducci and Gallinaro \cite{BG}.
+
+At the reference parameter the finite equilibria are
+\phantomsection\label{def:equilibria}$R=(0,0)$ and $L=(-2,-2a)$. In fact, the first equation gives
+$X=-1$ or $Y=aX$. On these two lines the second component is,
+respectively, $-(1+Y^2)/2$ and $KX(1+X/2)$.
+Both Jacobian determinants equal $K$, and the traces at $R$ and
+$L$ are $2a$ and $0$. A first integral at $L$ will be given in
+Section~\ref{sec:left}.
+
+The center belongs to a familiar quadratic family. At the reference
+parameter the affine coordinates\phantomsection\label{def:affine}
+\[
+ \xi=\frac{aX-Y}{2\sqrt K},\qquad
+ \eta=\frac{X+2}{2},
+\]
+with time multiplied by $\sqrt K$, give
+\[
+ \xi'=\eta+2(a/\sqrt K)\xi\eta+\xi^2-\eta^2,\qquad
+ \eta'=-\xi+2\xi\eta.
+\]
+This is the case $b=0$, $c=a/\sqrt K$ of
+\cite[equation (3)]{LiuLong}, where Liu and Long study the period
+function. The issue here is the number of isolated periodic orbits
+under perturbation, including those outside the region of the
+reference center.
+
+\begin{definition}\label{def:rays}
+We use the directions\phantomsection\label{def:raydata}
+\begin{equation}\label{eq:rays}
+\begin{aligned}
+ &e=atz,\qquad g=at,\qquad f=tD,\\
+ &0<z<\tfrac12,\quad D\in J_0=[7/8,1],\quad t>0.
+\end{aligned}
+\end{equation}
+The variable $t$ is a perturbation parameter. Dots in
+\eqref{eq:field} denote differentiation in physical time.
+\end{definition}
+
+For fixed small $z$ we shall find $D_*(z)\in(7/8,1)$ such that
+each fixed $D<D_*(z)$ in $J_0$ gives at least three limit cycles
+for all sufficiently small $t>0$, while every fixed $D>D_*(z)$
+gives exactly one. The smallness requirement on $t$ may depend
+on $z$ and $D$.
+
+Write $m(z)=1-D_*(z)$. The estimate used to recover the logarithm is
+\begin{equation}\label{eq:introasymp}
+ \frac{m(z)^2}{z}
+ =2\left(\frac{\sinh(\pi a)}{\pi a}\right)^2
+ \left(\log(1/z)+\log\log(1/z)\right)+C+o(1)
+\end{equation}
+for a constant \phantomsection\label{def:asymconst}$C$, which is given in \eqref{eq:C}. In particular, the
+error after the constant term tends to zero.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.72\linewidth]{fig_portrait.pdf}
+\caption{The reference field for $a=1/2$. Left of the dashed line
+$X=-1$ the closed curves are levels of the first integral of
+Section~\ref{sec:left} around the center $L$. Right of the line one
+orbit is drawn as it spirals away from the focus $R$. The
+perturbation creates one limit cycle on the right for every direction
+in \eqref{eq:rays}, and the number on the left changes at
+$D=D_*(z)$.}
+\label{fig:portrait}
+\end{figure}
+
+\section{The region to the right of the separating line}
+\label{sec:right}
+
+On $X=-1$ the horizontal velocity is $e>0$. A periodic orbit cannot
+cross this line since all crossings would have the same orientation.
+Every periodic orbit therefore lies in $X>-1$ or $X<-1$.
+
+\begin{definition}\label{def:right}
+In $X>-1$ away from the origin put\phantomsection\label{def:polar}
+\[
+ r^2=X^2+Y^2,\qquad c=\cos\theta=X/r,\qquad s=\sin\theta=Y/r,
+\]
+and write\phantomsection\label{def:corrections}
+\[
+\begin{aligned}
+ \delta&=fc^2+(g-e)sc, & T_0&=ec^2+fsc+gs^2,\\
+ H&=1+(\tfrac12+\delta)X, & y&=\frac{1+X}{r^2}.
+\end{aligned}
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:right}
+For the directions \eqref{eq:rays} and all sufficiently small
+$t>0$, there is exactly one periodic orbit in $X>-1$. It is isolated.
+\end{lemma}
+
+\begin{proof}
+Direct differentiation gives
+\begin{equation}\label{eq:polar}
+ \dot\theta=H,\qquad \frac{\dot r}{r}=a(1+X)-Y/2+XT_0.
+\end{equation}
+Take $t$ small enough that $1/4<1/2+\delta<3/4$. Then $H>1/4$
+throughout $X>-1$. Every periodic orbit there has positive winding
+number about the origin and hence surrounds it.
+
+For \phantomsection\label{def:shorthand}$V=V_{e,g,f}$, the divergence is
+\[
+ \operatorname{div}V=2a+3aX-2Y+(2e+g)X.
+\]
+Consequently,
+\begin{equation}\label{eq:rightdiv}
+ r^4\operatorname{div}(r^{-4}V)
+ =-a(2+X)+X(2e+g-4T_0).
+\end{equation}
+Since $|X|\le2+X$ on $X>-1$ and $T_0=O(t)$ uniformly in angle,
+the right side is strictly negative for small $t$. Two distinct
+periodic orbits would bound an annulus avoiding the origin.
+The flux of $r^{-4}V$ across each boundary component would be zero,
+contradicting \eqref{eq:rightdiv} and the divergence theorem.
+
+It remains to prove existence. For fixed angle, the admissible
+radial interval is $0<r<\infty$ when $c\ge0$ and $0<r<-1/c$
+when $c<0$. On either interval $y$ decreases from infinity to zero,
+with derivative $-(2+X)/r^3$. Thus $(\theta,y)$ are coordinates
+on the punctured right region, with $\theta$ taken modulo $2\pi$.
+A calculation from \eqref{eq:field} gives
+\begin{equation}\label{eq:rightscalar}
+ \frac{dy}{d\theta}
+ =-\frac{a(2+X)+2T_0X}{H}\,y+\frac{ec^2}{H}.
+\end{equation}
+
+The quotient $H/(2+X)$ is bounded above and bounded away from zero
+uniformly in $X>-1$. The numerator of the coefficient of $-y$
+divided by $2+X$ lies between $a-2|T_0|$ and $a+2|T_0|$.
+Hence there are constants \phantomsection\label{def:constright}$C_1>\kappa>0$ such that
+\[
+ -C_1y\le\frac{dy}{d\theta}\le-\kappa y+4e.
+\]
+Every positive initial value has a positive finite solution through
+a full turn. For the return map \phantomsection\label{def:turn}$P_0$ from angle $0$ to $2\pi$,
+\[
+ P_0(y)\le e^{-2\pi\kappa}y+4e/\kappa.
+\]
+In particular $P_0(y)<y$ for large $y$.
+
+On $[2\pi/3,4\pi/3]$ one has $c\le-1/2$, $X<0$ and $H\le1$,
+so the lower differential inequality improves to
+\[
+ \frac{dy}{d\theta}\ge-C_1y+e/4.
+\]
+Integrating on this interval, then using the lower bound $-C_1y$
+over the remaining angles, gives $P_0(y)\ge c_1e$ for a constant
+\phantomsection\label{def:lowerreturn}$c_1>0$ independent of the initial $y$. Thus $P_0(y)>y$ for
+sufficiently small positive $y$. Continuity gives a fixed point.
+Uniqueness of the orbit proved above also gives isolation.
+\end{proof}
+
+\section{The left period annulus and its first variation}
+\label{sec:left}
+
+\begin{definition}\label{def:left}
+In $X<-1$ let\phantomsection\label{def:strip}
+\[
+\begin{aligned}
+ l&=\log(-1-X), & \theta&=\arctan(Y/X),\\
+ \theta_0&=\arctan a, & p&=\tanh(l/2).
+\end{aligned}
+\]
+The coordinate domain is
+$\Omega=\mathbb R\times(-\pi/2,\pi/2)$.
+Write $c=\cos\theta$, $s=\sin\theta$ in this domain and put\phantomsection\label{def:potentials}
+\[
+\begin{aligned}
+ B(\theta)&=Dc^2+a(1-z)sc,\\
+ A(\theta)&=-\log(c/\cos\theta_0)-a(\theta-\theta_0),\\
+ I(l,\theta)&=A(\theta)+\log\cosh(l/2).
+\end{aligned}
+\]
+\end{definition}
+
+Dividing the original vector field by $-X>0$ and differentiating
+the coordinates gives the field\phantomsection\label{def:rescaled}
+\begin{equation}\label{eq:leftfield}
+ W_t=V_0+tV_1
+ =\left(\tan\theta-a-atz(1+e^{-l}),\,
+             -p/2-tB(\theta)\right).
+\end{equation}
+This positive change of time preserves the oriented trajectories.
+Here $V_0=(I_\theta,-I_l)$, so $I$ is a first integral for $t=0$.
+Its Hessian is diagonal with entries
+$\tfrac14\operatorname{sech}^2(l/2)$ and $\sec^2\theta$.
+It is proper and strictly convex on $\Omega$, with unique minimum
+zero at $(0,\theta_0)$. Every positive level is a smooth closed
+oval on which $V_0$ is nonzero. Some levels are drawn in
+Figure~\ref{fig:strip}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.72\linewidth]{fig_strip.pdf}
+\caption{Levels $I=0.1,\,0.4,\,0.8,\,1.5,\,2.2$ in the strip $\Omega$
+for $a=1/2$, with the half-line $l=0$, $\theta>\theta_0$ on which the
+return map is defined. Lemma~\ref{lem:intersection} provides a band of
+levels, such as the shaded one, that meets every left periodic orbit
+once $t$ is small.}
+\label{fig:strip}
+\end{figure}
+
+On the section $l=0$, $\theta>\theta_0$ use \phantomsection\label{def:level}$u=I$ as coordinate.
+For $u>0$ let \phantomsection\label{def:displacement}$\Delta(u,t)$ be the change of this coordinate on
+the return near one reference revolution. We suppress $D,z$ in
+this notation. On every compact interval of positive levels such
+a return exists for small $|t|$ and is real analytic in $(u,t)$
+in a neighborhood of the interval at $t=0$. Indeed, the reference
+ovals form a compact annulus there, their upper section crossings
+are transverse, and existence and analytic dependence of the flow
+follow locally over each reference revolution. The implicit function
+theorem gives the return times. A finite cover of the section interval
+gives the assertion. The local returns agree on overlaps by
+transversality and uniqueness of the crossing near the reference
+return.
+
+Since $\Delta(u,0)=0$, the quotient $\Delta(u,t)/t$ extends
+analytically to $t=0$ with value
+\phantomsection\label{def:variation}$M(u)=\partial_t\Delta(u,0)$.
+
+\begin{definition}\label{def:angular}
+For $u>0$ put\phantomsection\label{def:angularaux}
+\[
+ h=e^{-2u},\qquad w=e^{-2A(\theta)},\qquad
+ S=\sqrt{1-h/w},\qquad J=\operatorname{arcosh}(e^{u-A}).
+\]
+The functions $S,J$ are set equal to zero when $A\ge u$.
+All angular integrals below are over $(-\pi/2,\pi/2)$.
+Define\phantomsection\label{def:integrals}
+\[
+ F=\frac2\pi\int c^2S\,d\theta,\qquad
+ P=\frac2\pi\int scS\,d\theta,\qquad
+ W=\int wS\,d\theta .
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:variation}
+For every $u>0$ one has $P>0$ and
+\begin{equation}\label{eq:normal}
+ M=M_f(D-1+E+zQ),
+\end{equation}
+where\phantomsection\label{def:normalizers}
+\begin{equation}\label{eq:EQ}
+ M_f=2\pi(aF+P)>0,\qquad
+ E=\frac{KP}{aF+P},\qquad
+ Q=\frac{2aW}{\pi h(aF+P)}+1-E.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \phantomsection\label{def:openlevel}$U_u=\{I<u\}$. The rate of change of $I$ along $W_t$ equals
+$t\nabla I\cdot V_1$. Integrating up to return and taking the
+derivative at zero gives
+\[
+ M=\oint_{I=u}\nabla I\cdot V_1\,d\tau
+   =\iint_{U_u}\operatorname{div}V_1\,dl\,d\theta,
+\]
+where \phantomsection\label{def:flowtime}$\tau$ denotes the time of $V_0$.
+The last equality holds since $|V_0|=|\nabla I|$ and the outward
+unit normal is $\nabla I/|\nabla I|$.
+
+The section of $U_u$ at angle $\theta$ with $A<u$ is
+$-2J<l<2J$. Since $\operatorname{div}V_1=az e^{-l}-B'(\theta)$
+and $\sinh(2J)=2wS/h$, integration in $l$ gives
+\begin{equation}\label{eq:flux}
+ \frac M4=\frac{az}h W-\int B'J\,d\theta.
+\end{equation}
+We restrict all expressions involving $1/S$ to the open interval
+$\{A<u\}$. On this interval we have
+\[
+ J_\theta=\frac{a-\tan\theta}{S},\qquad
+ S_\theta=(a-\tan\theta)(1/S-S).
+\]
+Since $u>0$, the endpoints of this interval are simple zeros of
+$1-h/w$ before zero extension.
+Both $S$ and $J$ vanish there and their first derivatives have
+integrable inverse square root singularities. Two integrations by
+parts therefore give
+\begin{align*}
+ -\int B'J\,d\theta
+ &=\int_{\{A<u\}}\frac{(a-\tan\theta)B}{S}\,d\theta\\
+ &=\int\big((a-\tan\theta)B-B'\big)S\,d\theta\\
+ &=\frac\pi2\big(D(aF+P)+a(1-z)(aP-F)\big).
+\end{align*}
+
+To determine the sign of $P$, integrate
+$sc=-(c^2)'/2$ by parts. The preceding identities give
+\[
+ P=\frac1\pi\int c^2S_\theta\,d\theta
+   =\frac h\pi\int\frac{c^2}{w}J_\theta\,d\theta
+   =\frac{2ah}{\pi}\int\frac{c^2}{w}J\,d\theta>0,
+\]
+where the last integration by parts uses
+$(c^2/w)'=-2ac^2/w$.
+Substituting in \eqref{eq:flux} and using
+\[
+ 1+\frac{a(aP-F)}{aF+P}=\frac{KP}{aF+P}
+\]
+proves \eqref{eq:normal} and \eqref{eq:EQ}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.72\linewidth]{fig_displacement.pdf}
+\caption{The first variation $M(u)$ from \eqref{eq:normal} for
+$a=1/2$, $z=10^{-2}$ and $D\approx0.616$, a value about $0.03$ below
+$D_*(z)$. The marks are values of $\Delta(u,t)/t$ from numerical
+integration of \eqref{eq:leftfield}. On the sampled levels the largest
+difference from $M$ is $1.63$ for $t=10^{-2}$ and $0.14$ for
+$t=10^{-3}$. The two sign changes of $M$ produce the two left limit
+cycles in Proposition~\ref{prop:threshold}. The choice of $z$ puts $D$
+outside $J_0$ and is made for legibility.}
+\label{fig:displacement}
+\end{figure}
+
+\section{Control of all left periodic orbits}\label{sec:compact}
+
+The variation in Lemma~\ref{lem:variation} is computed at a fixed
+positive reference level. To use it to exclude periodic orbits in
+the entire left region we first obtain a compact set meeting every
+such orbit.
+
+\begin{definition}\label{def:weight}
+Put\phantomsection\label{def:density}
+\[
+ \rho=e^{-I},\qquad
+ G_D=\frac{az}{2}(1+e^{-l})-B'(\theta)
+                         +(\tan\theta-a)B(\theta).
+\]
+For $v>0$ write \phantomsection\label{def:disk}$K_v=\{I\le v\}$.
+\end{definition}
+
+\begin{lemma}\label{lem:intersection}
+Fix $0<z<1/2$. There are \phantomsection\label{def:band}$0<\epsilon<U<\infty$ such that for
+all $D\in J_0$ and sufficiently small $t>0$ every periodic orbit
+of \eqref{eq:leftfield} intersects $\{\epsilon\le I\le U\}$.
+\end{lemma}
+
+\begin{proof}
+The field $V_0$ is divergence free and preserves $I$. Using
+$p(1+e^{-l})=1-e^{-l}$ in the contribution of $V_1$ gives
+\begin{equation}\label{eq:weighted}
+ \operatorname{div}(\rho W_t)=t\rho G_D.
+\end{equation}
+The angular terms in $G_D$ extend continuously to the closed
+angular interval because $B$ contains a factor $\cos\theta$.
+Thus for some \phantomsection\label{def:consttwo}$C_2$ independent of $D$,
+\[
+ G_D\ge (az/2)e^{-l}-C_2 .
+\]
+We have
+\[
+ \iint_\Omega\rho\,dl\,d\theta<\infty,\qquad
+ \iint_\Omega\rho e^{-l}\,dl\,d\theta=\infty.
+\]
+Indeed $\rho=e^{-A}/\cosh(l/2)$, and as $l\to-\infty$ the
+radial factor of $\rho e^{-l}$ is comparable to $e^{-l/2}$.
+Since $K_v$ increases to $\Omega$, choose $U$ such that
+\[
+ \frac{az}{2}\iint_{K_U}\rho e^{-l}\,dl\,d\theta
+ > C_2\iint_\Omega\rho\,dl\,d\theta.
+\]
+
+A periodic orbit \phantomsection\label{def:interior}$\gamma$ bounds a Jordan domain $U_\gamma$
+with compact closure in the strip. The flux of $\rho W_t$ across
+its boundary vanishes, so \eqref{eq:weighted} gives
+\begin{equation}\label{eq:zero}
+ \iint_{U_\gamma}\rho G_D\,dl\,d\theta=0.
+\end{equation}
+The choice of $U$ precludes $K_U\subset U_\gamma$.
+
+At an equilibrium of \eqref{eq:leftfield},
+$|\tanh(l/2)|\le 2t\sup|B|$ gives $l=O(t)$.
+The first component then gives $\tan\theta-a=O(t)$.
+All these estimates are uniform in $D$. The derivative of $V_0$
+at its unique zero is invertible. The implicit function theorem,
+with compactness of $J_0$, gives exactly one equilibrium for small
+$t$, and it lies in the interior of $K_U$. Every periodic orbit
+encloses this equilibrium by the planar index theorem. In fact the
+direction of the tangent along a positively oriented simple closed
+trajectory has winding number one, and a nonvanishing field on its
+closed interior would give winding number zero.
+
+If $\gamma$ missed $K_U$, connectedness of the disk $K_U$ and
+the enclosed equilibrium would imply $K_U\subset U_\gamma$,
+a contradiction.
+
+At the reference minimum one has
+\[
+ G_D(0,\theta_0)
+ =\frac{2a(D+a^2+z)}K-a
+ =a\left(1+\frac{2(D-1+z)}K\right)\ge3a/4.
+\]
+By continuity a sufficiently small $K_\epsilon$ has $G_D>0$
+for all $D\in J_0$. An orbit contained in $K_\epsilon$ has its
+interior there by convexity, contradicting \eqref{eq:zero}.
+Every orbit meets $K_U$ and has a point outside $K_\epsilon$.
+Continuity of $I$ along the orbit gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:necessary}
+Fix $0<z<1/2$. Suppose that \phantomsection\label{def:sequences}$t_n\downarrow0$, $D_n\in J_0$,
+$D_n\to D$, and that the corresponding fields have left periodic
+orbits. Then for some $u>0$,
+\begin{equation}\label{eq:necessary}
+ D-1+E(u)+zQ(u)=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:intersection} we can select points of the orbits
+converging along a subsequence to a point of a reference oval
+$I=u$ with $u>0$. Following the reference solution to its next
+upper crossing of $l=0$ and using continuous dependence and
+transversality gives upper crossings of the perturbed orbits
+converging to that crossing.
+
+Choose \phantomsection\label{def:crossing}$\delta_0>0$ small enough that the limiting crossing lies
+on the section
+\[
+ \Sigma=\{l=0,\ \theta_0+\delta_0<\theta<\pi/2\}.
+\]
+On its entirety we have
+\[
+ l'=\tan\theta-a-2atz>0
+\]
+for all sufficiently large $n$. A Jordan periodic orbit has at
+most one intersection with this section. Indeed, two distinct
+transverse intersections on the section would force consecutive
+intersections of opposite orientation along the segment between
+them, since the interior and exterior of a Jordan curve alternate
+at transverse crossings. Transversality makes the intersections
+on such a compact segment finite.
+
+The local return near one reference revolution stays defined near
+the limiting crossing, and its endpoint also lies on $\Sigma$.
+The uniqueness of the intersection forces the endpoint to equal
+the initial point. Thus the divided return displacement vanishes
+at a sequence of levels tending to $u$. Continuity of its extension
+at $t=0$, also in $D$, gives $M(u)=0$ for the limiting direction.
+Lemma~\ref{lem:variation} now gives \eqref{eq:necessary}.
+\end{proof}
+
+\section{The minimum of the normalized variation}\label{sec:minimum}
+
+\begin{definition}\label{def:minimum}
+With the notation of \eqref{eq:EQ}, put\phantomsection\label{def:factors}
+\[
+ b=\frac2\pi\int w\,d\theta,\qquad
+ c_*=\frac{2K}{\pi}\int\frac{\cos^2\theta}{w}\,d\theta.
+\]
+We shall extend $E,Q$ continuously to zero and use\phantomsection\label{def:threshold}
+\[
+ m(z)=\min_{u\ge0}(E(u)+zQ(u)),\qquad D_*(z)=1-m(z).
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:endpoints}
+As $u\downarrow0$ one has $E(u)\to K/2$ and $Q(u)\to1$.
+As $u\to\infty$ there is a constant \phantomsection\label{def:offset}$d_*$ such that
+\begin{equation}\label{eq:large}
+ E=h(c_*u+d_*+o(1)),\qquad Q=b/h+O(1+u).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:constant}
+ bc_*=2\left(\frac{\sinh(\pi a)}{\pi a}\right)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As $u\downarrow0$ the support of $S$ shrinks to $\theta_0$.
+The ratio $P/F$ is a weighted average of $\tan\theta$ and tends
+to $a$. Also $W/\int c^2S\,d\theta\to K$, since $w(\theta_0)=1$
+and $\cos^2\theta_0=1/K$. Formula \eqref{eq:EQ} gives both limits.
+
+At the other endpoint write\phantomsection\label{def:omega}
+\[
+ w=Kc^2e^{2a(\theta-\theta_0)},\qquad \omega=c^2/w.
+\]
+The weight $\omega$ extends to a smooth positive function on the
+closed angular interval. The estimate $0\le1-S\le h/w$ holds
+also on the region $w\le h$ with our zero extension. Therefore
+\[
+ F=1+O(h),\qquad W=\int w\,d\theta+O(h).
+\]
+For $v\ge0$,
+\[
+ \operatorname{arcosh}(e^v)-v
+ =\log(1+\sqrt{1-e^{-2v}}).
+\]
+On $A<u$ this implies $|J-u|\le A+\log2$, and on $A\ge u$
+one has $|J-u|=u\le A$. The function $A$ has only integrable
+logarithmic singularities at the angular endpoints. Dominated
+convergence in the positive integral for $P$ thus gives
+\[
+ P=\frac{2ah}{\pi}
+ \left(u\int\omega\,d\theta+
+       \int\omega(\log2-A)\,d\theta+o(1)\right).
+\]
+Substitution in \eqref{eq:EQ} gives \eqref{eq:large}. In the
+expression for $E/h$ the error from replacing its denominator by
+$a$ is $O(u^2h)=o(1)$. The corresponding error in the leading
+term of $Q$ is $O(1+u)$.
+
+Finally,
+\[
+ \int_{-\pi/2}^{\pi/2}e^{2a\theta}\cos^2\theta\,d\theta
+ =\frac{\sinh(\pi a)}{2aK},\qquad
+ \int_{-\pi/2}^{\pi/2}e^{-2a\theta}\,d\theta
+ =\frac{\sinh(\pi a)}a .
+\]
+The first identity follows by writing
+$\cos^2\theta=(1+\cos(2\theta))/2$. Hence
+\[
+ b=e^{-2a\theta_0}\frac{\sinh(\pi a)}{\pi a},\qquad
+ c_*=2e^{2a\theta_0}\frac{\sinh(\pi a)}{\pi a},
+\]
+which proves \eqref{eq:constant}.
+\end{proof}
+
+\begin{proposition}\label{prop:minimum}
+For all sufficiently small $z>0$ the minimum in
+Definition~\ref{def:minimum} exists and is attained at a positive
+level. One has $0<m(z)<1/8$ and \eqref{eq:introasymp} holds with
+\begin{equation}\label{eq:C}
+ C=4bd_*-bc_*\log\frac{4b}{c_*}.
+\end{equation}
+\end{proposition}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.72\linewidth]{fig_minimum.pdf}
+\caption{The function $E+zQ$ for $a=1/2$. As $z$ decreases, the
+minimum (dot) moves to higher levels and its value tends to zero. The
+horizontal line is at height $1/8$, below which $D_*(z)$ lies in the
+interior of $J_0$.}
+\label{fig:minimum}
+\end{figure}
+
+\begin{proof}
+For fixed $z>0$ the objective tends to infinity by
+\eqref{eq:large}. In addition, for $0<z<1$ formula \eqref{eq:EQ}
+gives
+\[
+ E+zQ=(1-z)E+z+
+          \frac{2azW}{\pi h(aF+P)}>0
+\]
+at positive levels, and the extension at zero is positive.
+Continuity gives existence of the minimum.
+
+Put \phantomsection\label{def:logscale}$T=\log(1/z)$ and try the level with $h=\sqrt{z/T}$.
+Then $u=(T+\log T)/4$ and \eqref{eq:large} gives
+$m(z)=O(\sqrt{zT})$. Since $E$ is strictly positive on every
+compact interval of levels and $Q$ is continuous there, all
+minimizing levels tend to infinity as $z\downarrow0$. This proves
+the assertions about positivity, the location of the minimum and
+the bound $m(z)<1/8$ for small $z$.
+
+At a minimizing level the two positive leading terms in
+\eqref{eq:large} give, for fixed constants \phantomsection\label{def:constmin}$C_3,C_4>0$,
+\[
+ h\ge C_3\sqrt{z/T},\qquad uh\le C_4\sqrt{zT}.
+\]
+Since $u\to\infty$, the latter bound first gives
+$h\le C_4\sqrt{zT}$ and hence
+$u\ge T/4-(\log T)/4-O(1)$. Substituting this in the bound on
+$uh$ gives $h\le C_5\sqrt{z/T}$ for a constant $C_5$.
+
+Thus \phantomsection\label{def:rescaling}$v=h\sqrt{T/z}$ lies in a fixed compact subinterval of
+$(0,\infty)$ at every minimizer. Enlarge this interval to contain
+\phantomsection\label{def:vzero}$v_0=2\sqrt{b/c_*}$ in its interior. Uniformly there,
+\[
+ u=\frac{T+\log T}{4}-\frac12\log v
+\]
+and \eqref{eq:large} gives
+\begin{equation}\label{eq:scaled}
+ \frac{E+zQ}{\sqrt{zT}}
+ =\frac{c_*v}{4}+\frac bv+
+   \frac vT\left(\frac{c_*}{4}\log T
+             -\frac{c_*}{2}\log v+d_*\right)+o(T^{-1}).
+\end{equation}
+For the error term, the $o(1)$ in $E/h$ is uniform because all
+these levels tend to infinity. The error from $zQ$ after division
+by $\sqrt{zT}$ is $O(\sqrt{zT})=o(T^{-1})$.
+
+The leading function $c_*v/4+b/v$ has a unique minimum at $v_0$.
+Uniform convergence on the compact interval implies that every
+minimizing $v$ tends to $v_0$. Set\phantomsection\label{def:slope}
+\[
+ \alpha_T=\frac{c_*}{4}
+   +\frac1T\left(\frac{c_*}{4}\log T
+               -\frac{c_*}{2}\log v_0+d_*\right).
+\]
+At any minimizing argument the right side of \eqref{eq:scaled}
+is $\alpha_Tv+b/v+o(T^{-1})$. The same formula holds at $v_0$.
+For all sufficiently large $T$, $\alpha_T>0$ and
+\[
+ \alpha_Tv+b/v\ge 2\sqrt{b\alpha_T}.
+\]
+At $v=v_0$ the difference from this lower bound equals
+\[
+ \left(\sqrt{\alpha_Tv_0}-\sqrt{b/v_0}\right)^2
+ =O((\log T)^2/T^2)=o(T^{-1}).
+\]
+The lower and upper bounds give
+\[
+ \frac{m(z)}{\sqrt{zT}}=2\sqrt{b\alpha_T}+o(T^{-1}).
+\]
+Squaring and multiplying by $T$ yields
+\[
+ \frac{m(z)^2}{z}
+ =bc_*(T+\log T)+4bd_*-2bc_*\log v_0+o(1).
+\]
+Since $2\log v_0=\log(4b/c_*)$, the constant is the one in
+\eqref{eq:C}. Now apply \eqref{eq:constant}.
+\end{proof}
+
+\section{Counting cycles and defining the logarithm}
+\label{sec:recovery}
+
+\begin{proposition}\label{prop:threshold}
+Fix sufficiently small $z>0$ and $D\in J_0$.
+For all sufficiently small $t>0$ in \eqref{eq:rays} the following
+hold.
+\begin{enumerate}
+\item If $D<D_*(z)$, there are at least three distinct limit cycles
+in the plane.
+\item If $D>D_*(z)$, there is exactly one periodic orbit in the
+plane, and it is a limit cycle.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose first that $D>D_*(z)$. Then
+\[
+ D-1+E(u)+zQ(u)\ge D-D_*(z)>0
+\]
+for every $u\ge0$. If left periodic orbits existed at arbitrarily
+small positive $t$, Lemma~\ref{lem:necessary} would contradict this
+inequality. Lemma~\ref{lem:right} and separation by $X=-1$ give
+the second assertion.
+
+Next let $D<D_*(z)$ and choose a minimizing level \phantomsection\label{def:testlevels}$u_*>0$.
+The normalized first variation at $u_*$ equals $D-D_*(z)<0$.
+At zero its continuous extension is
+\[
+ D-1+K/2+z>0.
+\]
+At infinity it tends to positive infinity. Choose
+$0<u_1<u_*<u_2$ where the two outer values are positive.
+By Lemma~\ref{lem:variation} the signs of $M$ at
+$u_1,u_*,u_2$ are respectively positive, negative and positive.
+The divided displacement has these same signs for small positive
+$t$, and the return is defined over the whole intervening interval.
+There are zeros in $(u_1,u_*)$ and $(u_*,u_2)$.
+
+The displacement is real analytic on a connected open interval
+containing $[u_1,u_2]$ and the signs exclude identical vanishing.
+Its zeros are isolated. A transverse return zero isolated among
+the fixed points gives an isolated periodic orbit. To see this
+directly, a sufficiently small neighborhood of the orbit is
+covered by flow boxes along a revolution, and the local return
+is increasing on the transverse interval. An increasing map of an
+interval has no periodic points of period greater than one.
+Thus nearby periodic orbits would give nearby fixed points.
+The two zeros obtained above represent different orbits by the
+same-orientation section argument of Lemma~\ref{lem:necessary},
+using a section containing the compact interval of levels.
+
+Together with Lemma~\ref{lem:right} these two left limit cycles
+give at least three distinct limit cycles.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.72\linewidth]{fig_threshold.pdf}
+\caption{The threshold $D_*(z)$ for $a=1/2$. The labels give the number
+of cycles found in Proposition~\ref{prop:threshold} for fixed $(z,D)$,
+$z$ small, and $t$ small depending on $(z,D)$. The curve approaches
+$D=1$ like $1-\sqrt{\beta z\log(1/z)}$, with $\beta=bc_*$. The
+logarithm is recovered from this curve.}
+\label{fig:threshold}
+\end{figure}
+
+\begin{definition}\label{def:direction}
+For a set \phantomsection\label{def:representative}$B_j$ representing the germ in Theorem~\ref{thm:main}
+and $0<z<1/2$ define\phantomsection\label{def:directions}
+\[
+ \mathcal D_j(z)=
+ \left\{D\in J_0:
+ \ \forall\epsilon>0\ \exists t\
+ \big(0<t<\epsilon\ \text{and}\ (atz,at,tD)\in B_j\big)
+ \right\}.
+\]
+Put\phantomsection\label{def:supremum}
+\[
+ d_j(z)=\sup\big(\mathcal D_j(z)\cup\{7/8\}\big),
+ \qquad G(z)=\frac{(1-d_j(z))^2}{z}.
+\]
+\end{definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The set in Definition~\ref{def:direction} is definable using
+field operations and real quantifiers. Its indicated supremum
+exists in the real field and is definable by the least upper bound
+formula. The added endpoint accounts for the possibility that the
+set is empty.
+
+For every sufficiently small fixed $z>0$ and every fixed $D\in J_0$
+the coefficient triple in \eqref{eq:rays} eventually lies in the
+neighborhood where $B_j$ agrees with $\mathcal A_j$.
+Proposition~\ref{prop:threshold} gives
+\[
+ [7/8,D_*(z))\subseteq\mathcal D_j(z)
+ \subseteq[7/8,D_*(z)].
+\]
+These inclusions hold for either $j=2$ or $j=3$. Thus
+$d_j(z)=D_*(z)$ and $G(z)=m(z)^2/z$ for small positive $z$.
+The possible membership of $D_*(z)$ itself has no effect.
+
+Let \phantomsection\label{def:recoverydata}$\beta=bc_*>0$. For fixed $x>0$, write $T=\log(1/z)$.
+By Proposition~\ref{prop:minimum},
+\[
+ G(z)-G(xz)
+ =\beta\left(\log x+\log\frac{T}{T-\log x}\right)+o(1).
+\]
+Both arguments of $G$ lie in its domain for all sufficiently small
+$z>0$. Consequently
+\begin{equation}\label{eq:log}
+ \log x=\beta^{-1}\lim_{z\downarrow0}\big(G(z)-G(xz)\big).
+\end{equation}
+
+This ordinary real limit has a definable graph. Explicitly,
+for $x>0$ a real number $y$ is its value after division by
+$\beta$ precisely when
+\[
+ \forall\epsilon>0\ \exists\delta>0\ \forall z\
+ \left(
+ 0<z<\delta\ \Longrightarrow\
+ \begin{array}{l}
+ z,xz\in(0,1/2),\\
+ |G(z)-G(xz)-\beta y|<\epsilon
+ \end{array}
+ \right).
+\]
+Here $\beta$ may be used as a real parameter.
+This defines the logarithm on all of $(0,\infty)$. Interchanging
+the coordinates of its graph defines the unrestricted exponential.
+\end{proof}
+
+\begin{corollary}\label{cor:full}
+Let $j\in\{2,3\}$ and $n\ge2$. If an expansion of the real ordered
+field defines the germ of $\mathcal Q_{j,n}$ at the coefficient vector
+of $V_{0,0,0}$, then it defines the unrestricted exponential function.
+\end{corollary}
+
+\begin{proof}
+The map sending $(e,g,f)$ to the coefficient vector of
+\eqref{eq:field} in $\mathbb R^{(n+1)(n+2)}$ is affine and continuous,
+and $\mathcal A_j$ is the preimage of $\mathcal Q_{j,n}$. Pulling back a
+definable representative of the germ gives the hypothesis of
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{example}\label{ex:aone}
+For $a=1$ the reference equilibria are $(-2,-2)$ and $(0,0)$,
+and $\beta=2(\sinh(\pi)/\pi)^2$. Either counting predicate gives
+the function $G$ in Definition~\ref{def:direction}. For instance,
+\[
+ \lim_{z\downarrow0}\big(G(z)-G(2z)\big)
+ =2\left(\frac{\sinh\pi}{\pi}\right)^2\log2.
+\]
+The term $\beta\log\log(1/z)$ in \eqref{eq:introasymp} is
+unbounded but its contribution to this difference tends to zero.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:effective}]
+Take $a=1$. The map sending $(e,g,f)$ to the coefficient vector of
+\eqref{eq:field} is affine with rational coefficients, so $\mathcal A_j$
+is the preimage of $\mathcal Q_{j,n}$ under a map definable without
+parameters. Use $B_j=\mathcal A_j$ in
+Definition~\ref{def:direction}. The formulas for $\mathcal D_j$, $d_j$
+and $G$ then contain only rational constants. By \eqref{eq:log} the
+function\phantomsection\label{def:lambda}
+\[
+ \lambda(x)=\lim_{z\downarrow0}\big(G(z)-G(xz)\big)=\beta\log x,
+ \qquad x>0,
+\]
+is definable without parameters, and so is the number
+\[
+ \beta=\lim_{x\to1}\frac{\lambda(x)}{x-1}.
+\]
+Hence the relation $y=\exp(x)$ is defined without parameters by
+$y>0$ and $\lambda(y)=\beta x$. All these formulas are written down
+explicitly. Substituting the last one for the exponential function in
+$\varphi$, after introducing a new quantified variable for each
+occurrence, gives $\varphi^*$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\linewidth]{fig_recovery.pdf}
+\caption{Recovery of the logarithm for $a=1/2$, with $T=\log(1/z)$.
+Left, the difference between $m(z)^2/z$ and the two divergent terms
+of \eqref{eq:introasymp}. The dashed line is the constant
+$C\approx-11.4426$ computed from \eqref{eq:C}. Right, the error
+of $\beta^{-1}(G(z)-G(xz))$ as an approximation to $\log x$. For
+$e^{-2}\le x\le e^2$ the largest error at the sampled points is
+$0.143$, $0.028$ and $0.007$ for $z=10^{-8},10^{-32},10^{-128}$.}
+\label{fig:recovery}
+\end{figure}
+
+The slow convergence in Figure~\ref{fig:recovery} comes from the term
+$\log(T/(T-\log x))$ in the proof of Theorem~\ref{thm:main}, which is
+of order $1/T$.
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{Is the expansion of the real field by $\mathcal Q_{2,2}$
+o-minimal?} Theorem~\ref{thm:effective} bounds the complexity of this
+structure from below. The proof looks at the set near one coefficient
+vector and only along rays, so it gives no upper bound.
+\item \emph{Is the germ of $\mathcal A_2$ at the origin definable in
+the real field with restricted analytic functions and the exponential
+function?} Proposition~\ref{prop:threshold} describes $\mathcal A_2$ on
+each ray for small $t$, with a bound on $t$ that depends on $z$ and
+$D$. A description of the germ needs control of the return map
+uniformly as $z\downarrow0$, where the relevant cycles leave every
+compact set of levels.
+\item \emph{Are there exactly three limit cycles for $D<D_*(z)$ and
+small $t$?} This would follow if $E+zQ$ had a single critical point,
+nondegenerate, together with an exclusion of further cycles near the
+zeros of $M$. The plotted cases in Figure~\ref{fig:minimum} show one
+minimum. The proof uses the value of the minimum and does not use
+convexity or monotonicity.
+\item \emph{What happens for $D=D_*(z)$?} The first variation then has
+a multiple zero, and the count depends on terms of second order in
+$t$, which are not computed here. The supremum in
+Definition~\ref{def:direction} avoids this case.
+\item \emph{Do the sets $\mathcal Q_{j,2}$ with $j\ge4$, when nonempty,
+define the exponential function?} The rays \eqref{eq:rays} separate
+one cycle from at least three. A further cycle would have to be
+present on both sides of a similar threshold.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. Claude (Anthropic) and Codex (OpenAI) were used as described in the declaration below. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+The programs are at \url{https://github.com/yspennstate/exponential-from-limit-cycle-counts}. The program \texttt{check.py} verifies in exact rational arithmetic the integrand identities behind Lemma~\ref{lem:variation} at 240 pairs of points, together with the affine change of coordinates in Section~\ref{sec:intro}. The program \texttt{figures.py} draws the figures and writes the numbers quoted in their captions to \texttt{numbers.txt}. No proof depends on these computations. The research method is described in the Math Brain repository at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). The research was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{\large Declaration of generative AI use}
+The transcendence of surfaces of multiple limit cycles, by way of a tangent cone, Abelian integrals and a logarithmic asymptotic, is due to Arnol'd~\cite{Arnold} and Ilyashenko~\cite{Ilyashenko}, and the dichotomy for o-minimal structures used in Section~\ref{sec:intro} is Miller's~\cite{Miller}. New here are the threshold \eqref{eq:introasymp} for the family \eqref{eq:field} and the definability statements drawn from it.
+
+OpenAI Codex agents using GPT-6.3 Astra at high reasoning effort proposed the family and the threshold, developed the proofs of Theorem~\ref{thm:main} and of the lemmas and propositions leading to it, drafted the manuscript and wrote \texttt{check.py}. Other Codex agents examined the proofs. Claude Sonnet 5.6 (Anthropic) re-derived the lemmas and propositions by hand and confirmed the arguments. Claude Opus 5.6 (Anthropic) compared the statements about earlier work with the sources, wrote Corollary~\ref{cor:subanalytic}, Theorem~\ref{thm:effective} and formula \eqref{eq:C}, and wrote \texttt{figures.py}, whose output agrees with \eqref{eq:constant} and \eqref{eq:introasymp} at the parameters shown. No formal proof assistant was used. The work was organized with the Math Brain and Brain frameworks. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Arnold}
+V.~I.~Arnol'd,
+\emph{Algebraic unsolvability of the problem of Lyapunov stability
+and the problem of topological classification of singular points
+of an analytic system of differential equations},
+Funct. Anal. Appl. \textbf{4} (1970), no.~3, 173--180,
+\href{https://doi.org/10.1007/BF01075237}{doi:10.1007/BF01075237}.
+
+\bibitem{BG}
+A.~Berarducci and F.~Gallinaro,
+\emph{On the elementary theory of the real exponential field},
+preprint, 2026,
+\href{https://arxiv.org/abs/2603.08365}{arXiv:2603.08365}.
+
+\bibitem{DMM}
+L.~van den Dries, A.~Macintyre and D.~Marker,
+\emph{The elementary theory of restricted analytic fields with
+exponentiation},
+Ann. of Math. (2) \textbf{140} (1994), no.~1, 183--205,
+\href{https://doi.org/10.2307/2118545}{doi:10.2307/2118545}.
+
+\bibitem{GGT}
+A.~Gasull, H.~Giacomini and J.~Torregrosa,
+\emph{Some results on homoclinic and heteroclinic connections in
+planar systems},
+Nonlinearity \textbf{23} (2010), no.~12, 2977--3001,
+\href{https://doi.org/10.1088/0951-7715/23/12/001}
+{doi:10.1088/0951-7715/23/12/001}.
+
+\bibitem{Ilyashenko}
+Yu.~S.~Ilyashenko,
+\emph{The nonalgebraic character of the manifold of differential
+equations with rational right-hand sides and with multiple limit
+cycles},
+Math. USSR-Sb. \textbf{12} (1970), no.~3, 453--457,
+\href{https://doi.org/10.1070/SM1970v012n03ABEH000930}
+{doi:10.1070/SM1970v012n03ABEH000930}.
+
+\bibitem{Korda}
+M.~Korda,
+\emph{Lyapunov stability of polynomial vector fields is undecidable},
+preprint, 2026,
+\href{https://arxiv.org/abs/2609.22058}{arXiv:2609.22058}.
+
+\bibitem{LiuLong}
+C.~Liu and T.~Long,
+\emph{The period function of quadratic generalized Lotka-Volterra
+systems with complex invariant lines},
+preprint, 2026,
+\href{https://arxiv.org/abs/2612.11835}{arXiv:2612.11835}.
+
+\bibitem{Miller}
+C.~Miller,
+\emph{Exponentiation is hard to avoid},
+Proc. Amer. Math. Soc. \textbf{122} (1994), no.~1, 257--259,
+\href{https://doi.org/10.1090/S0002-9939-1994-1195484-5}
+{doi:10.1090/S0002-9939-1994-1195484-5}.
+
+\bibitem{Rand}
+S.~Randriambololona,
+\emph{Two remarks on polynomially bounded reducts of the restricted
+analytic field with exponentiation},
+Nagoya Math. J. \textbf{215} (2014), 225--237,
+\href{https://doi.org/10.1215/00277630-2781221}
+{doi:10.1215/00277630-2781221}.
+
+\bibitem{SchlomiukVulpe}
+D.~Schlomiuk and N.~Vulpe,
+\emph{Global topological classification of Lotka-Volterra
+quadratic differential systems},
+Electron. J. Differential Equations \textbf{2012} (2012),
+no.~64, 1--69,
+\url{https://ejde.math.txstate.edu/Volumes/2012/64/schlomiuk.pdf}.
+
+\bibitem{Speissegger}
+P.~Speissegger,
+\emph{Limit cycles of planar vector fields: Hilbert's 16th problem
+and o-minimality},
+preprint, 2018,
+\href{https://arxiv.org/abs/1804.03585}{arXiv:1804.03585}.
+
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+Section numbers link to the corresponding sections. Page numbers
+link to the passages where the symbols are defined.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}cc@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$a,K$ & Fixed positive coefficient and the constant $1+a^2$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:fixed]{\pageref*{def:fixed}}}\\
+$e,g,f$, $V_{e,g,f}$ & Perturbation coefficients and the corresponding quadratic vector field & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:fielddata]{\pageref*{def:fielddata}}}\\
+$X,Y$ & Cartesian coordinates in the plane & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:plane]{\pageref*{def:plane}}}\\
+$j,\mathcal A_j$ & Required number of distinct limit cycles and the set of parameter triples giving at least that many & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:cycles]{\pageref*{def:cycles}}}\\
+$\mathcal R,A,B,p,U$ & Expansion of the real ordered field, set, definable representative, base point and neighborhood of agreement & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:germdata]{\pageref*{def:germdata}}}\\
+$R,L$ & Right and left equilibria at the reference parameter & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:equilibria]{\pageref*{def:equilibria}}}\\
+$\xi,\eta$ & Affine coordinates used to identify the reference center & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:affine]{\pageref*{def:affine}}}\\
+$t,z,D,J_0$ & Perturbation parameter, two direction coordinates and the interval $[7/8,1]$ for $D$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:raydata]{\pageref*{def:raydata}}}\\
+$\mathbb R_{\mathrm{an}}$ & Real field with all restricted analytic functions & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:ran]{\pageref*{def:ran}}}\\
+$n$ & Bound on the degree of a polynomial vector field & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:degree]{\pageref*{def:degree}}}\\
+$\mathcal Q_{j,n}$ & Set of coefficient vectors of planar polynomial vector fields of degree at most $n$ with at least $j$ distinct limit cycles & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:quad]{\pageref*{def:quad}}}\\
+$\varphi,\varphi^*$ & Sentence about the real exponential field and its translation & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[thm:effective]{\pageref*{thm:effective}}}\\
+$C$ & Constant term in the threshold asymptotic formula & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:asymconst]{\pageref*{def:asymconst}}}\\
+$r,\theta,c,s$ & Polar radius and angle in the right region, with the cosine and sine of the angle & \mbox{\hyperref[sec:right]{\ref*{sec:right}}} & \mbox{\hyperref[def:polar]{\pageref*{def:polar}}}\\
+$\delta,T_0,H,y$ & Angular and radial correction terms, angular speed and transformed radial coordinate & \mbox{\hyperref[sec:right]{\ref*{sec:right}}} & \mbox{\hyperref[def:corrections]{\pageref*{def:corrections}}}\\
+$V$ & Abbreviation for the perturbed quadratic vector field & \mbox{\hyperref[sec:right]{\ref*{sec:right}}} & \mbox{\hyperref[def:shorthand]{\pageref*{def:shorthand}}}\\
+$P_0$ & Return map in the coordinate $y$ over one full turn & \mbox{\hyperref[sec:right]{\ref*{sec:right}}} & \mbox{\hyperref[def:turn]{\pageref*{def:turn}}}\\
+$C_1,\kappa$ & Constants in the differential inequalities for $y$ & \mbox{\hyperref[sec:right]{\ref*{sec:right}}} & \mbox{\hyperref[def:constright]{\pageref*{def:constright}}}\\
+$c_1$ & Constant in the lower bound for $P_0$ & \mbox{\hyperref[sec:right]{\ref*{sec:right}}} & \mbox{\hyperref[def:lowerreturn]{\pageref*{def:lowerreturn}}}\\
+$l,\theta,\theta_0,p,\Omega$ & Left logarithmic coordinate, angle, center angle, $\tanh(l/2)$ and coordinate strip & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:strip]{\pageref*{def:strip}}}\\
+$B,A,I$ & Angular perturbation, angular potential and reference first integral & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:potentials]{\pageref*{def:potentials}}}\\
+$W_t,V_0,V_1$ & Field after the change of time, reference field and perturbation term & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:rescaled]{\pageref*{def:rescaled}}}\\
+$u$ & Value of the first integral used as a section coordinate & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:level]{\pageref*{def:level}}}\\
+$\Delta(u,t)$ & Change in the section coordinate on return & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:displacement]{\pageref*{def:displacement}}}\\
+$M(u)$ & First derivative of the return displacement with respect to $t$ at zero & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:variation]{\pageref*{def:variation}}}\\
+$h,w,S,J$ & Level factor $e^{-2u}$, angular weight $e^{-2A}$ and the two angular functions extended by zero & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:angularaux]{\pageref*{def:angularaux}}}\\
+$F,P,W$ & Three angular integrals used in the first variation & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:integrals]{\pageref*{def:integrals}}}\\
+$M_f,E,Q$ & Positive divisor and the two coefficients in the normalized first variation & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:normalizers]{\pageref*{def:normalizers}}}\\
+$U_u$ & Open sublevel set $\{I<u\}$ & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:openlevel]{\pageref*{def:openlevel}}}\\
+$\tau$ & Time variable of the reference field $V_0$ & \mbox{\hyperref[sec:left]{\ref*{sec:left}}} & \mbox{\hyperref[def:flowtime]{\pageref*{def:flowtime}}}\\
+$\rho,G_D$ & Weight and coefficient in the weighted divergence identity & \mbox{\hyperref[sec:compact]{\ref*{sec:compact}}} & \mbox{\hyperref[def:density]{\pageref*{def:density}}}\\
+$K_v$ & Closed reference sublevel disk $\{I\le v\}$ & \mbox{\hyperref[sec:compact]{\ref*{sec:compact}}} & \mbox{\hyperref[def:disk]{\pageref*{def:disk}}}\\
+$C_2$ & Constant in the lower bound for $G_D$ & \mbox{\hyperref[sec:compact]{\ref*{sec:compact}}} & \mbox{\hyperref[def:consttwo]{\pageref*{def:consttwo}}}\\
+$\epsilon,U$ & Lower and upper reference levels of the region meeting every left periodic orbit & \mbox{\hyperref[sec:compact]{\ref*{sec:compact}}} & \mbox{\hyperref[def:band]{\pageref*{def:band}}}\\
+$\gamma,U_\gamma$ & Periodic orbit and its bounded interior & \mbox{\hyperref[sec:compact]{\ref*{sec:compact}}} & \mbox{\hyperref[def:interior]{\pageref*{def:interior}}}\\
+$t_n,D_n$ & Sequences of parameters whose fields have left periodic orbits & \mbox{\hyperref[sec:compact]{\ref*{sec:compact}}} & \mbox{\hyperref[def:sequences]{\pageref*{def:sequences}}}\\
+$\delta_0,\Sigma$ & Angular offset and transverse section used for the limiting crossing & \mbox{\hyperref[sec:compact]{\ref*{sec:compact}}} & \mbox{\hyperref[def:crossing]{\pageref*{def:crossing}}}\\
+$b,c_*$ & Integral constants in the large-level asymptotic formulas & \mbox{\hyperref[sec:minimum]{\ref*{sec:minimum}}} & \mbox{\hyperref[def:factors]{\pageref*{def:factors}}}\\
+$m(z),D_*(z)$ & Minimum of $E+zQ$ and the corresponding direction threshold & \mbox{\hyperref[sec:minimum]{\ref*{sec:minimum}}} & \mbox{\hyperref[def:threshold]{\pageref*{def:threshold}}}\\
+$d_*$ & Constant term in the large-level expansion of $E/h$ & \mbox{\hyperref[sec:minimum]{\ref*{sec:minimum}}} & \mbox{\hyperref[def:offset]{\pageref*{def:offset}}}\\
+$\omega$ & Angular weight $c^2/w$ & \mbox{\hyperref[sec:minimum]{\ref*{sec:minimum}}} & \mbox{\hyperref[def:omega]{\pageref*{def:omega}}}\\
+$T$ & Logarithmic variable $\log(1/z)$ & \mbox{\hyperref[sec:minimum]{\ref*{sec:minimum}}} & \mbox{\hyperref[def:logscale]{\pageref*{def:logscale}}}\\
+$C_3,C_4,C_5$ & Constants in the bounds for $h$ and $uh$ at a minimizing level & \mbox{\hyperref[sec:minimum]{\ref*{sec:minimum}}} & \mbox{\hyperref[def:constmin]{\pageref*{def:constmin}}}\\
+$v$ & Rescaled level variable $h\sqrt{T/z}$ & \mbox{\hyperref[sec:minimum]{\ref*{sec:minimum}}} & \mbox{\hyperref[def:rescaling]{\pageref*{def:rescaling}}}\\
+$v_0$ & Minimizer of the leading function in the rescaled variable & \mbox{\hyperref[sec:minimum]{\ref*{sec:minimum}}} & \mbox{\hyperref[def:vzero]{\pageref*{def:vzero}}}\\
+$\alpha_T$ & Coefficient of $v$ in the refined approximation to the scaled objective & \mbox{\hyperref[sec:minimum]{\ref*{sec:minimum}}} & \mbox{\hyperref[def:slope]{\pageref*{def:slope}}}\\
+$u_*,u_1,u_2$ & Minimizing level and two levels on either side of it where $M>0$ & \mbox{\hyperref[sec:recovery]{\ref*{sec:recovery}}} & \mbox{\hyperref[def:testlevels]{\pageref*{def:testlevels}}}\\
+$B_j$ & Definable representative of the germ of $\mathcal A_j$ at the reference parameter & \mbox{\hyperref[sec:recovery]{\ref*{sec:recovery}}} & \mbox{\hyperref[def:representative]{\pageref*{def:representative}}}\\
+$\mathcal D_j(z)$ & Directions whose parameter rays meet $B_j$ for arbitrarily small positive $t$ & \mbox{\hyperref[sec:recovery]{\ref*{sec:recovery}}} & \mbox{\hyperref[def:directions]{\pageref*{def:directions}}}\\
+$d_j(z),G(z)$ & Supremum after adjoining $7/8$ and the rescaled squared distance of that supremum from $1$ & \mbox{\hyperref[sec:recovery]{\ref*{sec:recovery}}} & \mbox{\hyperref[def:supremum]{\pageref*{def:supremum}}}\\
+$\beta,T$ & Positive factor $bc_*$ and the logarithmic variable $\log(1/z)$ used in recovery & \mbox{\hyperref[sec:recovery]{\ref*{sec:recovery}}} & \mbox{\hyperref[def:recoverydata]{\pageref*{def:recoverydata}}}\\
+$\lambda(x)$ & Limit of $G(z)-G(xz)$ as $z\downarrow0$, equal to $\beta\log x$ & \mbox{\hyperref[sec:recovery]{\ref*{sec:recovery}}} & \mbox{\hyperref[def:lambda]{\pageref*{def:lambda}}}\\
+\end{longtable}
+\endgroup
+\end{document}

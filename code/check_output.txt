@@ -1,0 +1,9 @@
+exit 0
+--- stdout
+paired variation identities 240
+individual branch evaluations 480
+omitted radial terms detected 240
+reference normal forms 60
+exact minimum gaps 20
+
+--- stderr
